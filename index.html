@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamFlix</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    *
+{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Outfit',sans-serif;
+}
+
+body
+{
+    background:#030615;
+    color:white;
+    overflow-x:hidden;
+}
+
+img
+{
+    width:100%;
+    display:block;
+}
+
+section
+{
+    padding:80px 7%;
+}
+header
+{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:100;
+    padding:25px 7%;
+}
+
+nav
+{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo
+{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:2rem;
+    font-weight:800;
+}
+
+.logo em
+{
+    color:#ff0a1f;
+    font-style:normal;
+}
+
+.nav-links
+{
+    display:flex;
+    gap:50px;
+    list-style:none;
+}
+
+.nav-links a
+{
+    color:#b5b5b5;
+    text-decoration:none;
+    font-size:1.1rem;
+    transition:.3s;
+}
+
+.nav-links a:hover
+{
+    color:#fff;
+}
+
+.btn-signin
+{
+    text-decoration:none;
+    color:white;
+    background:#ff0a1f;
+    padding:14px 35px;
+    border-radius:15px;
+    font-weight:600;
+}
+.hero
+{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+}
+
+.hero-bg
+{
+    position:absolute;
+    inset:0;
+}
+
+.hero-bg img
+{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.hero-overlay
+{
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(to right,
+    rgba(3,6,21,.95) 15%,
+    rgba(3,6,21,.70) 45%,
+    rgba(3,6,21,.80) 100%);
+}
+
+.hero-content
+{
+    position:relative;
+    z-index:5;
+    max-width:700px;
+}
+
+.hero-badge
+{
+    display:inline-block;
+    padding:12px 25px;
+    border-radius:30px;
+    border:1px solid rgba(255,0,0,.3);
+    background:rgba(255,0,0,.08);
+    color:#ff2d3c;
+    font-weight:600;
+    letter-spacing:2px;
+    margin-bottom:30px;
+}
+
+.hero-title
+{
+    font-size:6rem;
+    line-height:95px;
+    font-weight:900;
+}
+
+.hero-title .accent
+{
+    color:#ff0a1f;
+}
+
+.hero-meta
+{
+    display:flex;
+    gap:20px;
+    margin:30px 0;
+    color:#b6b6b6;
+    font-size:1.4rem;
+}
+
+.hero-desc
+{
+    color:#d4d4d4;
+    line-height:1.7;
+    font-size:1.5rem;
+    max-width:650px;
+}
+
+.hero-actions
+{
+    margin-top:40px;
+    display:flex;
+    gap:20px;
+}
+.btn-primary
+{
+    background:#ff0a1f;
+    color:white;
+    border:none;
+    padding:20px 40px;
+    border-radius:18px;
+    font-size:1.2rem;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.btn-secondary
+{
+    background:rgba(255,255,255,.08);
+    color:white;
+    border:1px solid rgba(255,255,255,.15);
+    padding:20px 40px;
+    border-radius:18px;
+    font-size:1.2rem;
+}
+.section-label
+{
+    color:#ff0a1f;
+    text-transform:uppercase;
+    letter-spacing:4px;
+    margin-bottom:15px;
+}
+
+.section-header h2
+{
+    font-size:3rem;
+    margin-bottom:50px;
+}
+.cards-row
+{
+    display:flex;
+    gap:25px;
+    overflow:auto;
+}
+
+.movie-card
+{
+    min-width:260px;
+}
+
+.movie-poster
+{
+    position:relative;
+    height:400px;
+    border-radius:25px;
+    overflow:hidden;
+}
+
+.movie-poster img
+{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.movie-card:hover img
+{
+    transform:scale(1.08);
+}
+
+.rating-badge
+{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:#1d1d22;
+    padding:8px 15px;
+    border-radius:8px;
+}
+
+.genre-tag
+{
+    position:absolute;
+    top:15px;
+    right:15px;
+    background:rgba(255,255,255,.2);
+    padding:8px 15px;
+    border-radius:8px;
+}
+.categories-grid
+{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.category-card
+{
+    position:relative;
+    height:230px;
+    border-radius:30px;
+    overflow:hidden;
+}
+
+.category-card img
+{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.category-overlay
+{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+}
+
+.category-info
+{
+    position:absolute;
+    left:30px;
+    bottom:30px;
+}
+
+.category-info h3
+{
+    font-size:2rem;
+}
+.features
+{
+    padding:100px 7%;
+}
+
+.features-grid
+{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    margin-top:60px;
+}
+
+.feature-card
+{
+    background:#101625;
+    padding:40px 30px;
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,.05);
+    transition:0.4s;
+}
+
+.feature-card:hover
+{
+    transform:translateY(-10px);
+    border-color:#ff0a1f;
+}
+
+.feature-icon
+{
+    width:70px;
+    height:70px;
+    background:#ff0a1f;
+    border-radius:18px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:30px;
+    margin-bottom:25px;
+}
+
+.feature-card h3
+{
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+.feature-card p
+{
+    color:#b5b5b5;
+    line-height:1.7;
+}
+body
+{
+    background:#030615;
+    color:white;
+    overflow-x:hidden;
+}
+.originals
+{
+    padding:100px 7%;
+}
+
+.originals-list
+{
+    display:flex;
+    flex-direction:column;
+    gap:40px;
+}
+
+.original-card
+{
+    display:flex;
+    gap:30px;
+    align-items:stretch;
+}
+
+.row-reversed
+{
+    flex-direction:row-reverse;
+}
+
+.original-image
+{
+    flex:1.4;
+    position:relative;
+    min-height:500px;
+    border-radius:30px;
+    overflow:hidden;
+}
+
+.original-image img
+{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.original-img-overlay
+{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+    to right,
+    rgba(0,0,0,.2),
+    rgba(0,0,0,.45));
+}
+
+.original-text
+{
+    flex:1;
+    background:#0d1022;
+    border-radius:30px;
+    padding:55px 45px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.original-badges
+{
+    display:flex;
+    gap:15px;
+    margin-bottom:30px;
+    align-items:center;
+}
+
+.badge-new
+{
+    background:#ff0a1f;
+    color:white;
+    padding:10px 18px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:700;
+}
+
+.badge-season
+{
+    color:#8c8c98;
+    font-size:16px;
+    font-weight:600;
+}
+
+.original-subtitle
+{
+    color:#ff0a1f;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    margin-bottom:18px;
+    font-size:18px;
+}
+
+.original-text h3
+{
+    font-size:4rem;
+    line-height:1.1;
+    margin-bottom:25px;
+}
+
+.original-desc
+{
+    color:#b9b9c4;
+    line-height:1.8;
+    font-size:1.7rem;
+    margin-bottom:40px;
+}
+
+.original-text .btn-primary
+{
+    width:240px;
+}
+
+.pricing-section
+{
+    padding:60px 7% 80px;
+    text-align:center;
+}
+
+.section-sub
+{
+    color:#8f8f9c;
+    margin-top:15px;
+}
+
+.pricing-container
+{
+    margin-top:50px;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.plan-card
+{
+    width:340px;
+    background:#0b1023;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:28px;
+    padding:45px;
+    text-align:left;
+    position:relative;
+    transition:.4s;
+}
+
+.plan-card:hover
+{
+    transform:translateY(-10px);
+    border-color:#ff0a1f;
+}
+
+.plan-card h3
+{
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.plan-desc
+{
+    color:#8f8f9c;
+    margin-bottom:35px;
+}
+
+.price
+{
+    font-size:4rem;
+    font-weight:900;
+    margin-bottom:35px;
+    color:#fff;
+}
+
+.price span
+{
+    font-size:1.8rem;
+    color:#8f8f9c;
+}
+
+.plan-card ul
+{
+    list-style:none;
+    padding:0;
+    margin:0 0 35px;
+}
+
+.plan-card li
+{
+    margin-bottom:18px;
+    color:#d4d4d4;
+    font-size:1.1rem;
+}
+
+.popular
+{
+    border:2px solid #ff0a1f;
+    background:linear-gradient(
+    180deg,
+    rgba(255,10,31,.15),
+    #0b1023 70%);
+}
+
+.badge
+{
+    position:absolute;
+    top:-18px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#ff0a1f;
+    color:white;
+    padding:10px 28px;
+    border-radius:40px;
+    font-size:.9rem;
+    font-weight:700;
+    letter-spacing:2px;
+}
+.testimonials
+{
+    padding:100px 7%;
+}
+
+.centered
+{
+    text-align:center;
+}
+
+.testimonials-grid
+{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:35px;
+}
+
+.testimonial-card
+{
+    background:#0b1023;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:30px;
+    padding:40px;
+    transition:.4s;
+}
+
+.testimonial-card:hover
+{
+    transform:translateY(-10px);
+    border-color:#ff0a1f;
+}
+
+.stars
+{
+    font-size:1.7rem;
+    color:#ffd700;
+    margin-bottom:30px;
+    letter-spacing:4px;
+}
+
+.testimonial-text
+{
+    color:#c7c7d2;
+    font-size:1.1rem;
+    line-height:1.8;
+    margin-bottom:35px;
+    min-height:170px;
+}
+
+.reviewer
+{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.avatar
+{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.reviewer-name
+{
+    font-size:1.5rem;
+    font-weight:700;
+    color:white;
+    margin-bottom:5px;
+}
+
+.reviewer-role
+{
+    color:#8f8f9c;
+    font-size:1rem;
+}
+.section-header.centered h2
+{
+    font-size:4rem;
+    margin-top:15px;
+    margin-bottom:15px;
+}
+
+.section-label
+{
+    color:#ff0a1f;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    font-weight:600;
+}
+.cta
+{
+    position:relative;
+    padding:120px 7%;
+    overflow:hidden;
+    text-align:center;
+}
+
+.cta-bg
+{
+    position:absolute;
+    inset:0;
+    z-index:1;
+}
+
+.cta-bg img
+{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.cta-overlay
+{
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(
+    to bottom,
+    rgba(3,6,21,.95),
+    rgba(3,6,21,.85)),
+    radial-gradient(
+    circle,
+    rgba(255,10,31,.20),
+    transparent 60%);
+}
+
+.cta-content
+{
+    position:relative;
+    z-index:5;
+    max-width:900px;
+    margin:auto;
+}
+
+.cta-content h2
+{
+    font-size:5rem;
+    line-height:1.1;
+    margin:20px 0;
+}
+
+.cta-content .accent
+{
+    color:#ff0a1f;
+}
+
+.cta-sub
+{
+    font-size:1.4rem;
+    color:#9d9da8;
+    margin-bottom:50px;
+}
+
+.cta-form
+{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.email-input
+{
+    width:450px;
+    padding:25px 30px;
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.06);
+    color:white;
+    font-size:1.2rem;
+    outline:none;
+}
+
+.email-input::placeholder
+{
+    color:#8f8f9c;
+}
+
+.cta-form .btn-primary
+{
+    min-width:260px;
+}
+
+.cta-note
+{
+    color:#767685;
+    font-size:1.1rem;
+}
+footer
+{
+    background:#02040f;
+    padding:80px 7% 30px;
+    border-top:1px solid rgba(255,255,255,.05);
+}
+
+.footer-top
+{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:60px;
+}
+
+.footer-logo
+{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:2rem;
+    font-weight:800;
+}
+
+.footer-logo em
+{
+    color:#ff0a1f;
+    font-style:normal;
+}
+
+.social-links
+{
+    display:flex;
+    gap:15px;
+}
+
+.social-links a
+{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    color:white;
+    border:1px solid rgba(255,255,255,.1);
+    background:#0b1023;
+}
+
+.footer-links
+{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:50px;
+    margin-bottom:60px;
+}
+
+.footer-col h4
+{
+    margin-bottom:25px;
+    font-size:1.3rem;
+}
+
+.footer-col ul
+{
+    list-style:none;
+}
+
+.footer-col li
+{
+    margin-bottom:18px;
+}
+
+.footer-col a
+{
+    color:#8f8f9c;
+    text-decoration:none;
+}
+
+.footer-col a:hover
+{
+    color:#ff0a1f;
+}
+
+.footer-bottom
+{
+    border-top:1px solid rgba(255,255,255,.05);
+    padding-top:30px;
+    display:flex;
+    justify-content:space-between;
+    color:#6f6f7a;
+}
+@media(max-width:992px)
+{
+    .testimonials-grid
+    {
+        grid-template-columns:1fr;
+    }
+
+    .testimonial-text
+    {
+        min-height:auto;
+    }
+   
+    .original-card,
+    .row-reversed
+    {
+        flex-direction:column;
+    }
+
+    .original-image
+    {
+        min-height:350px;
+    }
+
+    .original-text h3
+    {
+        font-size:2.5rem;
+    }
+
+    .original-desc
+    {
+        font-size:1rem;
+    }
+    
+    .cta-content h2
+    {
+        font-size:3rem;
+    }
+
+    .cta-form
+    {
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .email-input
+    {
+        width:100%;
+        max-width:500px;
+    }
+
+    .footer-top
+    {
+        flex-direction:column;
+        gap:25px;
+    }
+
+    .footer-links
+    {
+        grid-template-columns:1fr 1fr;
+    }
+
+    .footer-bottom
+    {
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+}
+
+
+
+
+@media(max-width:768px)
+{
+    .nav-links
+    {
+        display:none;
+    }
+
+    .hero-title
+    {
+        font-size:3.5rem;
+        line-height:60px;
+    }
+
+    .hero-meta
+    {
+        flex-wrap:wrap;
+        font-size:1rem;
+    }
+
+    .hero-desc
+    {
+        font-size:1rem;
+    }
+
+    .hero-actions
+    {
+        flex-direction:column;
+    }
+
+    .categories-grid
+    {
+        grid-template-columns:1fr;
+    }
+     .plan-card
+    {
+        width:100%;
+    }
+
+    .popular
+    {
+        transform:none;
+    }
+     .footer-links
+    {
+        grid-template-columns:1fr;
+    }
+
+    .cta-content h2
+    {
+        font-size:2.5rem;
+    }
+
+    .cta-sub
+    {
+        font-size:1rem;
+    }
+
+    .cta-form .btn-primary
+    {
+        width:100%;
+    }
+}
+  </style> 
+
+
+
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- HEADER                                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <header>
+    <nav>
+      <div class="logo">
+        <div class="logo-icon">▶</div>
+        <span>Stream<em>Flix</em></span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="movie.html">Movies</a></li>
+        <li><a href="show.html">TV Shows</a></li>
+        <li><a href="list.html">My List</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn-icon" aria-label="Search">🔍</button>
+        <a href="#" class="btn-signin">Sign In</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- HERO                                        -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="cinematic-bg.jpg" alt="Cinematic scene" />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Featured Tonight
+      </div>
+
+      <h1 class="hero-title">
+        Phantom <span class="accent">Horizon</span>
+      </h1>
+
+      <div class="hero-meta">
+        <span class="rating-badge">⭐ 9.1</span>
+        <span>2024</span>
+        <span>·</span>
+        <span>2h 18m</span>
+        <span>·</span>
+        <span>Sci-Fi</span>
+      </div>
+
+      <p class="hero-desc">
+        When humanity's last colony ship drops out of warp in the wrong
+        galaxy, its crew must confront something ancient — something
+        that has been waiting.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-primary">▶ Watch Now</button>
+        <button class="btn-secondary">Watch Trailer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- TRENDING MOVIES                             -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="trending">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Right Now</p>
+        <h2>Trending Movies</h2>
+      </div>
+      <div class="scroll-controls">
+        <button class="scroll-btn" aria-label="Scroll left">‹</button>
+        <button class="scroll-btn" aria-label="Scroll right">›</button>
+      </div>
+    </div>
+
+    <div class="cards-row">
+
+      <!-- Repeat for each movie -->
+      <div class="movie-card">
+    <div class="movie-poster">
+        <img src="movie-poster-1.jpg" alt="Phantom Horizon">
+        <span class="rating-badge top-left">⭐ 9.1</span>
+        <span class="genre-tag top-right">Sci-Fi</span>
+    </div>
+    <div class="movie-info">
+        <p class="movie-title">Phantom Horizon</p>
+        <p class="movie-year">2024</p>
+    </div>
+</div>
+
+<div class="movie-card">
+    <div class="movie-poster">
+        <img src="movie-poster-2.jpg" alt="Silent Echo">
+        <span class="rating-badge top-left">⭐ 8.8</span>
+        <span class="genre-tag top-right">Drama</span>
+    </div>
+    <div class="movie-info">
+        <p class="movie-title">Silent Echo</p>
+        <p class="movie-year">2024</p>
+    </div>
+</div>
+
+<div class="movie-card">
+    <div class="movie-poster">
+        <img src="movie-poster-3.jpg" alt="Dark Signal">
+        <span class="rating-badge top-left">⭐ 8.7</span>
+        <span class="genre-tag top-right">Thriller</span>
+    </div>
+    <div class="movie-info">
+        <p class="movie-title">Dark Signal</p>
+        <p class="movie-year">2024</p>
+    </div>
+</div>
+
+<div class="movie-card">
+    <div class="movie-poster">
+        <img src="movie-poster-4.jpg" alt="Shadow Realm">
+        <span class="rating-badge top-left">⭐ 8.9</span>
+        <span class="genre-tag top-right">Fantasy</span>
+    </div>
+    <div class="movie-info">
+        <p class="movie-title">Shadow Realm</p>
+        <p class="movie-year">2024</p>
+    </div>
+</div>
+
+<div class="movie-card">
+    <div class="movie-poster">
+        <img src="movie-poster-5.jpg" alt="Night Hunter">
+        <span class="rating-badge top-left">⭐ 8.6</span>
+        <span class="genre-tag top-right">Horror</span>
+    </div>
+    <div class="movie-info">
+        <p class="movie-title">Night Hunter</p>
+        <p class="movie-year">2024</p>
+    </div>
+</div>
+
+      <!-- ... more movie cards ... -->
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- POPULAR CATEGORIES                          -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="categories">
+    <div class="section-header">
+      <p class="section-label">Browse</p>
+      <h2>Popular Categories</h2>
+    </div>
+
+    <div class="categories-grid">
+
+      <div class="category-card">
+        <img src="action-bg.jpg" alt="Action" />
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <h3>Action</h3>
+          <p>1,240 titles</p>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img src="adventure-bg.jpg" alt="Adventure" />
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <h3>Adventure</h3>
+          <p>890 titles</p>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img src="scifi-bg.jpg" alt="Sci-Fi" />
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <h3>Sci-Fi</h3>
+          <p>650 titles</p>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img src="horror-bg.jpg" alt="Horror" />
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <h3>Horror</h3>
+          <p>430 titles</p>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img src="comedy-bg.jpg" alt="Comedy" />
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <h3>Comedy</h3>
+          <p>1,100 titles</p>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img src="drama-bg.jpg" alt="Drama" />
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <h3>Drama</h3>
+          <p>2,300 titles</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- FEATURED ORIGINALS                          -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="originals">
+    <div class="section-header">
+      <p class="section-label">Exclusively Ours</p>
+      <h2>StreamFlix Originals</h2>
+    </div>
+
+    <div class="originals-list">
+
+      <!-- Original 1 — image left -->
+      <div class="original-card row-normal">
+        <div class="original-image">
+          <img src="original-1.jpg" alt="Fractured Skies" />
+          <div class="original-img-overlay"></div>
+        </div>
+        <div class="original-text">
+          <div class="original-badges">
+            <span class="badge-new">NEW</span>
+            <span class="badge-season">Season 2 Now Streaming</span>
+          </div>
+          <p class="original-subtitle">StreamFlix Original Series</p>
+          <h3>Fractured Skies</h3>
+          <p class="original-desc">
+            An elite task force uncovers a conspiracy that reaches the
+            highest levels of government while battling an enemy they
+            never saw coming.
+          </p>
+          <button class="btn-primary">▶ Watch Now</button>
+        </div>
+      </div>
+
+      <!-- Original 2 — image right -->
+      <div class="original-card row-reversed">
+        <div class="original-image">
+          <img src="original-2.jpg" alt="The Hollow Protocol" />
+          <div class="original-img-overlay"></div>
+        </div>
+        <div class="original-text">
+          <div class="original-badges">
+            <span class="badge-new">EXCLUSIVE</span>
+            <span class="badge-season">Now Available</span>
+          </div>
+          <p class="original-subtitle">StreamFlix Original Film</p>
+          <h3>The Hollow Protocol</h3>
+          <p class="original-desc">
+            In a near-future metropolis, a rogue AI begins to question
+            its own existence — with devastating consequences.
+          </p>
+          <button class="btn-primary">▶ Watch Now</button>
+        </div>
+      </div>
+
+      <!-- Original 3 — image left -->
+      <div class="original-card row-normal">
+        <div class="original-image">
+          <img src="original-3.jpg" alt="Nocturne" />
+          <div class="original-img-overlay"></div>
+        </div>
+        <div class="original-text">
+          <div class="original-badges">
+            <span class="badge-new">AWARD WINNER</span>
+            <span class="badge-season">All Episodes Available</span>
+          </div>
+          <p class="original-subtitle">StreamFlix Original Series</p>
+          <h3>Nocturne</h3>
+          <p class="original-desc">
+            A virtuoso pianist disappears into the underground music
+            scene of a city that never sleeps, chasing a sound no one
+            else can hear.
+          </p>
+          <button class="btn-primary">▶ Watch Now</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- WHY CHOOSE STREAMFLIX (FEATURES)            -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="features">
+    <div class="section-header centered">
+      <p class="section-label">Why Us</p>
+      <h2>Why Choose StreamFlix</h2>
+      <p class="section-sub">
+        Built for the way you actually watch — not the way a boardroom
+        thinks you should.
+      </p>
+    </div>
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>4K Ultra HD</h3>
+        <p>Crystal-clear picture quality with Dolby Vision and HDR10+ on every supported title.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⬇</div>
+        <h3>Unlimited Downloads</h3>
+        <p>Save anything to your device and watch anywhere — no signal required.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🖥</div>
+        <h3>Every Device</h3>
+        <p>TV, phone, tablet, laptop — your library follows you everywhere, seamlessly.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">✨</div>
+        <h3>For You, Always</h3>
+        <p>Our AI learns your taste and curates a personal feed that gets better every day.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SUBSCRIPTION PLANS (PRICING)               -->
+  <!-- ═══════════════════════════════════════════ -->
+ <section class="pricing-section">
+
+    <div class="section-header centered">
+        <p class="section-label">Simple Pricing</p>
+        <h2>Pick Your Plan</h2>
+        <p class="section-sub">
+            Cancel anytime. No hidden fees.
+        </p>
+    </div>
+
+    <div class="pricing-container">
+
+        <div class="plan-card">
+            <h3>Basic</h3>
+            <p class="plan-desc">Perfect for solo viewers</p>
+
+            <div class="price">
+                $7<span>/mo</span>
+            </div>
+
+            <ul>
+                <li>✔ Full HD 1080p</li>
+                <li>✔ 1 simultaneous stream</li>
+                <li>✔ 10 downloads/month</li>
+                <li>✔ Mobile & tablet</li>
+            </ul>
+
+            <button class="btn-primary">Choose Plan</button>
+        </div>
+
+        <div class="plan-card popular">
+            <div class="badge">MOST POPULAR</div>
+
+            <h3>Premium</h3>
+            <p class="plan-desc">Most popular choice</p>
+
+            <div class="price">
+                $14<span>/mo</span>
+            </div>
+
+            <ul>
+                <li>✔ 4K Ultra HD + HDR</li>
+                <li>✔ 4 simultaneous streams</li>
+                <li>✔ Unlimited downloads</li>
+                <li>✔ All devices</li>
+                <li>✔ Dolby Atmos audio</li>
+            </ul>
+
+            <button class="btn-primary">Choose Plan</button>
+        </div>
+
+        <div class="plan-card">
+            <h3>Family</h3>
+            <p class="plan-desc">Up to 6 profiles</p>
+
+            <div class="price">
+                $20<span>/mo</span>
+            </div>
+
+            <ul>
+                <li>✔ 4K Ultra HD + HDR</li>
+                <li>✔ 6 simultaneous streams</li>
+                <li>✔ Unlimited downloads</li>
+                <li>✔ All devices</li>
+                <li>✔ Kids profiles</li>
+                <li>✔ Parental controls</li>
+            </ul>
+
+            <button class="btn-primary">Choose Plan</button>
+        </div>
+
+    </div>
+
+</section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- TESTIMONIALS                                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="testimonials">
+    <div class="section-header centered">
+      <p class="section-label">Reviews</p>
+      <h2>What Viewers Say</h2>
+    </div>
+
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">
+          "StreamFlix completely replaced every other streaming service
+          I had. The originals are genuinely world-class."
+        </p>
+        <div class="reviewer">
+          <img src="movie-poster-3.jpg" alt="Mara Solis" class="avatar" />
+          <div>
+            <p class="reviewer-name">Mara Solis</p>
+            <p class="reviewer-role">Film enthusiast</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">
+          "The recommendation engine is eerily accurate. I haven't
+          wasted a single evening on something I didn't enjoy."
+        </p>
+        <div class="reviewer">
+          <img src="cinematic-bg.jpg" alt="James Okafor" class="avatar" />
+          <div>
+            <p class="reviewer-name">James Okafor</p>
+            <p class="reviewer-role">TV critic, The Lens</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">
+          "4K downloads on my iPad for flights changed my life. The
+          interface is clean and never gets in the way."
+        </p>
+        <div class="reviewer">
+          <img src="movie-poster-2.jpg" alt="Nina Reyes" class="avatar" />
+          <div>
+            <p class="reviewer-name">Nina Reyes</p>
+            <p class="reviewer-role">Casual viewer</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CALL TO ACTION                              -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="cta">
+    <div class="cta-bg">
+      <img src="cta-bg.jpg" alt="Cinema background" />
+      <div class="cta-overlay"></div>
+    </div>
+
+    <div class="cta-content">
+      <p class="section-label">Start Today</p>
+      <h2>Start Watching<br /><span class="accent">Today</span></h2>
+      <p class="cta-sub">
+        Join over 40 million subscribers. Cancel anytime — no commitments.
+      </p>
+      <div class="cta-form">
+        <input
+          type="email"
+          placeholder="Enter your email address"
+          class="email-input"
+        />
+        <button class="btn-primary">Get Started Free</button>
+      </div>
+      <p class="cta-note">7-day free trial. No credit card required.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- FOOTER                                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-logo">
+        <div class="logo-icon">▶</div>
+        <span>Stream<em>Flix</em></span>
+      </div>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Twitter">TW</a>
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="YouTube">YT</a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#">Movies</a></li>
+          <li><a href="#">TV Shows</a></li>
+          <li><a href="#">Originals</a></li>
+          <li><a href="#">New Releases</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="#">Sign In</a></li>
+          <li><a href="#">Manage Account</a></li>
+          <li><a href="#">Gift Cards</a></li>
+          <li><a href="#">Redeem Code</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 StreamFlix, Inc. All rights reserved.</p>
+      <p>Made for entertainment purposes only.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
